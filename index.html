@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Cliente - DMV Digital Spark</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-text">DIGITAL</span>
+                <span class="logo-dmv">DMV</span>
+                <span class="logo-spark">spark.</span>
+            </div>
+            <div class="header-right">
+                <span class="project-badge" id="currentPhase">Mês 2</span>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h1>Bem-vindo(a), <span id="clientName">Dra. Adriana</span>!</h1>
+                <p class="project-name" id="projectName">Projeto: E-book Skincare para Médicos</p>
+            </div>
+            <div class="overall-progress">
+                <div class="progress-circle" id="progressCircle">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="progress-fill" cx="50" cy="50" r="45" id="progressFill"></circle>
+                    </svg>
+                    <div class="progress-text">
+                        <span class="progress-number" id="progressNumber">65</span>
+                        <span class="progress-percent">%</span>
+                    </div>
+                </div>
+                <p class="progress-label">Progresso Geral</p>
+            </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <span class="stat-label">Início do Projeto</span>
+                    <span class="stat-value" id="startDate">15 Jan 2026</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-info">
+                    <span class="stat-label">Fase Atual</span>
+                    <span class="stat-value" id="currentPhaseName">Criação dos Ativos</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-info">
+                    <span class="stat-label">Próxima Entrega</span>
+                    <span class="stat-value" id="nextDeliverable">Página de Vendas</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📞</div>
+                <div class="stat-info">
+                    <span class="stat-label">Próxima Reunião</span>
+                    <span class="stat-value" id="nextMeeting">28 Jan, 15h</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section">
+            <h2 class="section-title">Jornada do Projeto</h2>
+
+            <div class="timeline">
+                <!-- Month 1 -->
+                <div class="timeline-month" id="month1">
+                    <div class="month-header">
+                        <div class="month-indicator complete">
+                            <span class="month-number">1</span>
+                        </div>
+                        <div class="month-info">
+                            <h3>Mês 1 - Fundação Estratégica</h3>
+                            <span class="month-status complete">Concluído</span>
+                        </div>
+                        <button class="toggle-btn" onclick="toggleMonth('month1-tasks')">
+                            <span class="toggle-icon">▼</span>
+                        </button>
+                    </div>
+                    <div class="month-tasks" id="month1-tasks">
+                        <div class="task complete">
+                            <span class="task-check">✓</span>
+                            <span class="task-name">Reunião de Kickoff</span>
+                            <a href="#" class="task-link">Ver gravação</a>
+                        </div>
+                        <div class="task complete">
+                            <span class="task-check">✓</span>
+                            <span class="task-name">Pesquisa de Mercado</span>
+                            <a href="#" class="task-link">Ver documento</a>
+                        </div>
+                        <div class="task complete">
+                            <span class="task-check">✓</span>
+                            <span class="task-name">Definição da Persona</span>
+                            <a href="#" class="task-link">Ver documento</a>
+                        </div>
+                        <div class="task complete">
+                            <span class="task-check">✓</span>
+                            <span class="task-name">Jornada de Transformação</span>
+                            <a href="#" class="task-link">Ver documento</a>
+                        </div>
+                        <div class="task complete">
+                            <span class="task-check">✓</span>
+                            <span class="task-name">Criação do E-book (Conteúdo)</span>
+                            <span class="task-note">Você enviou</span>
+                        </div>
+                        <div class="task complete">
+                            <span class="task-check">✓</span>
+                            <span class="task-name">Diagramação do E-book</span>
+                            <a href="#" class="task-link">Download PDF</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Month 2 -->
+                <div class="timeline-month" id="month2">
+                    <div class="month-header">
+                        <div class="month-indicator in-progress">
+                            <span class="month-number">2</span>
+                        </div>
+                        <div class="month-info">
+                            <h3>Mês 2 - Criação dos Ativos de Vendas</h3>
+                            <span class="month-status in-progress">Em Andamento</span>
+                        </div>
+                        <button class="toggle-btn" onclick="toggleMonth('month2-tasks')">
+                            <span class="toggle-icon">▼</span>
+                        </button>
+                    </div>
+                    <div class="month-tasks expanded" id="month2-tasks">
+                        <div class="task complete">
+                            <span class="task-check">✓</span>
+                            <span class="task-name">Roteiro do VSL</span>
+                            <a href="#" class="task-link">Ver roteiro</a>
+                        </div>
+                        <div class="task complete">
+                            <span class="task-check">✓</span>
+                            <span class="task-name">Briefing de Gravação</span>
+                            <a href="#" class="task-link">Ver briefing</a>
+                        </div>
+                        <div class="task in-progress action-needed">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Gravação do VSL</span>
+                            <span class="task-badge action">Sua ação</span>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Edição do VSL</span>
+                        </div>
+                        <div class="task in-progress">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Página de Vendas</span>
+                            <a href="#" class="task-link">Preview</a>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Roteiros de Anúncios (10x)</span>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Gravação dos Anúncios</span>
+                            <span class="task-badge action">Sua ação</span>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Edição dos Anúncios</span>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Gateway de Pagamento</span>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Área de Membros</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Month 3 -->
+                <div class="timeline-month" id="month3">
+                    <div class="month-header">
+                        <div class="month-indicator pending">
+                            <span class="month-number">3</span>
+                        </div>
+                        <div class="month-info">
+                            <h3>Mês 3 - Lançamento e Otimização</h3>
+                            <span class="month-status pending">Pendente</span>
+                        </div>
+                        <button class="toggle-btn" onclick="toggleMonth('month3-tasks')">
+                            <span class="toggle-icon">▼</span>
+                        </button>
+                    </div>
+                    <div class="month-tasks" id="month3-tasks">
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Configuração Meta Ads</span>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Início do Tráfego Pago</span>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Aquecimento de Audiência</span>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Relatórios Semanais</span>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Otimização de Campanhas</span>
+                        </div>
+                        <div class="task pending">
+                            <span class="task-check">◯</span>
+                            <span class="task-name">Planejamento Próximo Produto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Required Section -->
+        <section class="action-section">
+            <h2 class="section-title">
+                <span class="title-icon">⚡</span>
+                Suas Próximas Ações
+            </h2>
+            <div class="action-cards" id="actionCards">
+                <div class="action-card">
+                    <div class="action-priority high">Urgente</div>
+                    <h3>Gravar o VSL</h3>
+                    <p>Vídeo de 4-6 minutos seguindo o roteiro aprovado</p>
+                    <div class="action-meta">
+                        <span class="action-deadline">Prazo: 30 Jan 2026</span>
+                    </div>
+                    <div class="action-links">
+                        <a href="#" class="btn btn-primary">Ver Roteiro</a>
+                        <a href="#" class="btn btn-secondary">Tutorial de Gravação</a>
+                    </div>
+                </div>
+                <div class="action-card">
+                    <div class="action-priority medium">Em breve</div>
+                    <h3>Revisar Página de Vendas</h3>
+                    <p>Verificar textos e aprovar o layout antes de publicar</p>
+                    <div class="action-meta">
+                        <span class="action-deadline">Prazo: 05 Fev 2026</span>
+                    </div>
+                    <div class="action-links">
+                        <a href="#" class="btn btn-primary">Ver Preview</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deliverables Section -->
+        <section class="deliverables-section">
+            <h2 class="section-title">
+                <span class="title-icon">📁</span>
+                Central de Entregas
+            </h2>
+            <div class="deliverables-grid">
+                <div class="deliverable-category">
+                    <h3>Documentos Estratégicos</h3>
+                    <div class="deliverable-list">
+                        <a href="#" class="deliverable-item">
+                            <span class="deliverable-icon">📊</span>
+                            <span class="deliverable-name">Pesquisa de Mercado</span>
+                            <span class="deliverable-status ready">Pronto</span>
+                        </a>
+                        <a href="#" class="deliverable-item">
+                            <span class="deliverable-icon">👤</span>
+                            <span class="deliverable-name">Persona do Cliente Ideal</span>
+                            <span class="deliverable-status ready">Pronto</span>
+                        </a>
+                        <a href="#" class="deliverable-item">
+                            <span class="deliverable-icon">🗺️</span>
+                            <span class="deliverable-name">Jornada de Transformação</span>
+                            <span class="deliverable-status ready">Pronto</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="deliverable-category">
+                    <h3>Infoproduto</h3>
+                    <div class="deliverable-list">
+                        <a href="#" class="deliverable-item">
+                            <span class="deliverable-icon">📖</span>
+                            <span class="deliverable-name">E-book Final (PDF)</span>
+                            <span class="deliverable-status ready">Download</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="deliverable-category">
+                    <h3>Vídeos</h3>
+                    <div class="deliverable-list">
+                        <div class="deliverable-item disabled">
+                            <span class="deliverable-icon">🎬</span>
+                            <span class="deliverable-name">VSL (Vídeo de Vendas)</span>
+                            <span class="deliverable-status pending">Em produção</span>
+                        </div>
+                        <div class="deliverable-item disabled">
+                            <span class="deliverable-icon">📺</span>
+                            <span class="deliverable-name">Anúncios (10x)</span>
+                            <span class="deliverable-status pending">Pendente</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-category">
+                    <h3>Páginas</h3>
+                    <div class="deliverable-list">
+                        <a href="#" class="deliverable-item">
+                            <span class="deliverable-icon">🌐</span>
+                            <span class="deliverable-name">Página de Vendas</span>
+                            <span class="deliverable-status wip">Preview</span>
+                        </a>
+                        <div class="deliverable-item disabled">
+                            <span class="deliverable-icon">🔐</span>
+                            <span class="deliverable-name">Área de Membros</span>
+                            <span class="deliverable-status pending">Pendente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section (for Month 3+) -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2 class="section-title">
+                <span class="title-icon">📈</span>
+                Resultados do Lançamento
+            </h2>
+            <div class="results-grid">
+                <div class="result-card primary">
+                    <span class="result-label">Faturamento Total</span>
+                    <span class="result-value" id="totalRevenue">R$ 0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Vendas</span>
+                    <span class="result-value" id="totalSales">0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">ROAS</span>
+                    <span class="result-value" id="roas">0x</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Investido em Ads</span>
+                    <span class="result-value" id="adSpend">R$ 0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DMV Digital Spark © 2026 | <a href="https://dmvdigitalspark.com">dmvdigitalspark.com</a></p>
+            <p class="footer-contact">Dúvidas? Entre em contato pelo WhatsApp</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
